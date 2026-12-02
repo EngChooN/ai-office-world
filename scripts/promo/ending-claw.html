@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>인형가게 릴스 엔딩 카드 1080×1920</title>
+<!-- 엔딩 카드(끝 2.5초). 관악산·남산 릴스 ending.html(11-11·11-14 대표 확인)과 같은 짜임(제목 → 주소 카드 → AI Office). 배경만 인형가게 네온(보라·분홍)·체크 바닥.
+     안전 영역: 위 250px, 아래 20%(y>1536), 오른쪽 버튼 줄(x>912) 비움. 글자·그림은 x 120~960, y 250~1500 안. ?guide=1 이면 점선. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#2a1540;color:#4a3618;font-family:"Apple SD Gothic Neo","Pretendard",-apple-system,"Malgun Gothic",sans-serif;position:relative}
+.wall{position:absolute;inset:0 0 auto 0;height:1180px;background:linear-gradient(#1b0d2e,#3a1a5c 70%,#4b2370)}
+.grid{position:absolute;left:0;top:0;width:1080px;height:1180px;background:
+ repeating-linear-gradient(90deg,rgba(255,96,196,.35) 0 4px,transparent 4px 120px),
+ repeating-linear-gradient(0deg,rgba(255,96,196,.28) 0 4px,transparent 4px 120px);
+ mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.15));-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.15))}
+.floor{position:absolute;left:0;top:1180px;width:1080px;height:740px;background:
+ repeating-conic-gradient(#f3d7ee 0 25%,#2b1233 0 50%) 0 0/160px 160px;transform:perspective(900px) rotateX(58deg);transform-origin:top center}
+.neon{position:absolute;left:50%;top:150px;transform:translateX(-50%);font-size:40px;font-weight:900;letter-spacing:6px;color:#ffd1f0;text-shadow:0 0 14px #ff5fc8,0 0 34px #ff5fc8;white-space:nowrap}
+.safe{position:absolute;left:120px;top:250px;width:840px;height:1250px;display:flex;flex-direction:column;align-items:center}
+.t1{margin-top:70px;font-size:88px;font-weight:900;letter-spacing:-2px;text-align:center;color:#fff8e6;text-shadow:0 4px 0 #2b1d0a,0 0 30px rgba(255,95,200,.6)}
+.t1 small{display:block;font-size:38px;font-weight:700;letter-spacing:0;color:#ffd86b;margin-top:16px;text-shadow:0 3px 0 #2b1d0a}
+.claw{margin-top:60px;width:300px;height:230px;position:relative}
+.claw i{position:absolute;display:block;background:#ffd86b;border:6px solid #2b1d0a;border-radius:14px}
+.claw .arm{left:138px;top:0;width:24px;height:110px}
+.claw .head{left:98px;top:96px;width:104px;height:54px;border-radius:26px}
+.claw .f1,.claw .f2{top:138px;width:24px;height:90px;transform-origin:top center}
+.claw .f1{left:96px;transform:rotate(22deg)}.claw .f2{left:180px;transform:rotate(-22deg)}
+.claw .doll{left:110px;top:170px;width:80px;height:70px;border-radius:40px 40px 30px 30px;background:#c9772b}
+.claw .doll:before,.claw .doll:after{content:"";position:absolute;top:24px;width:10px;height:10px;border-radius:50%;background:#2b1d0a}
+.claw .doll:before{left:20px}.claw .doll:after{right:20px}
+.card{margin-top:auto;width:840px;background:#fbf3df;border:6px solid #4a3618;border-radius:36px;box-shadow:0 12px 0 #b49563;padding:48px 40px;text-align:center}
+.card .k{font-size:36px;font-weight:700;color:#7a5f3a}
+.card .url{margin-top:12px;white-space:nowrap;font-size:44px;font-weight:900;color:#b8452e;letter-spacing:-1px;line-height:1.25}
+.ai{margin-top:34px;padding-top:30px;border-top:4px dashed #d9c79d;font-size:52px;font-weight:900;line-height:1.3}
+.ai em{font-style:normal;color:#2f6b4a;background:#dcefd8;border-radius:14px;padding:0 14px}
+.ai small{display:block;font-size:34px;font-weight:700;color:#7a5f3a;margin-top:10px}
+body.guide::after{content:"";position:absolute;left:120px;top:0;width:840px;height:1536px;border:4px dashed rgba(220,0,0,.7);border-top:0;border-left:0}
+body.guide::before{content:"";position:absolute;left:0;top:0;width:1080px;height:250px;background:rgba(220,0,0,.15);z-index:2}
+</style></head>
+<body>
+<div class="wall"></div><div class="grid"></div><div class="floor"></div>
+<div class="neon">★ 인형뽑기 ★</div>
+<main class="safe">
+ <h1 class="t1">동동이 인형가게<small>온라인 인형뽑기 · 매일 무료 코인 30개</small></h1>
+ <div class="claw" aria-hidden="true"><i class="arm"></i><i class="head"></i><i class="f1"></i><i class="f2"></i><i class="doll"></i></div>
+ <section class="card">
+  <div class="k">지금 바로 · 브라우저에서</div>
+  <div class="url">engchoon.github.io/<br>ai-office-world/claw</div>
+  <div class="ai"><em>AI Office</em>로 만든 게임<small>기획·디자인·개발, 모두 AI 직원들이</small></div>
+ </section>
+</main>
+<script>if(location.search.includes('guide'))document.body.classList.add('guide');</script>
+</body></html>
