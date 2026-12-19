@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {chooseServer,parseServerFile,serverFileUrl,fetchServerFile,rememberedServer,setChoice,currentServer,dropStaleServerParam,SERVER_KEY} from '../src/server-link.js';
 import {multiServerUrl} from '../src/multi-transport.js';
 import {serverFileBody} from '../scripts/multi-publish.mjs';
-import {tunnelUrlIn,wssOf} from '../scripts/multi-up.mjs';
+import {tunnelUrlIn,wssOf,createTunnelWatch} from '../scripts/multi-up.mjs';
 
 const mem=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),m};};
 const ON=url=>async()=>({state:'on',url}),OFF=async()=>({state:'off'}),NONE=async()=>null;
@@ -100,4 +100,12 @@ test('multi:up — 터널 주소 찾기·wss 바꾸기·공개 파일 내용', (
  const off=JSON.parse(serverFileBody('',now));
  assert.equal(off.state,'off');assert.deepEqual(parseServerFile(off),{state:'off'});
  assert.deepEqual(JSON.parse(serverFileBody('off',now)),off);
+});
+test('multi:up 터널 지킴이: 3번 내리 안 보여야 새로 열고, 한 번 보이면 처음부터 센다(12-19)', ()=>{
+ const w=createTunnelWatch(3);
+ assert.equal(w.fail(),false);assert.equal(w.fail(),false);
+ w.ok();assert.equal(w.fails,0);
+ assert.equal(w.fail(),false);assert.equal(w.fail(),false);assert.equal(w.fail(),true,'3번째에 새로 열기');
+ assert.equal(w.fails,0,'새로 열면 다시 0부터');
+ assert.equal(w.fail(),false);
 });
